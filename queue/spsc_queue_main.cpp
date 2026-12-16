@@ -11,7 +11,7 @@
 #include <unistd.h>
 #include <iostream>
 
-SPSCQueue<size_t> que;
+SPSCQueue<size_t> que(16);
 std::atomic<bool> is_close_{false};
 
 void Productor() {
@@ -23,23 +23,26 @@ void Productor() {
 
 void Consumer() {
     size_t d;
-    while (!is_close_) {
-        bool is_success = que.pop(d);
-        if (is_success) {
+    // 先消费完队列中剩余数据，再在队列空且已关闭时退出
+    while (true) {
+        if (que.pop(d)) {
             std::cout << "Consume value: " << d << std::endl;
+        } else if (is_close_) {
+            break;
         }
     }
-
 }
 
 int main(int argc, char const *argv[])
 {
-    
+
     std::thread productor(Productor);
     std::thread consumer(Consumer);
 
     if (productor.joinable())
         productor.join();
+
+    is_close_ = true;
 
     if (consumer.joinable())
         consumer.join();
