@@ -12,4 +12,4 @@
 - `main.cc`：提交上万个 `add_range` 任务的测试入口
 - `Makefile`：编译命令
 
-构建运行：`make && ./main`（Makefile 实际命令为 `g++ -o main main.cc`，未加 `-pthread`，Linux 下建议手动补上）。
+构建运行：`make && ./main`（Makefile 命令为 `g++ -o main main.cc -pthread`）。

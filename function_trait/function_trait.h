@@ -27,7 +27,7 @@ template<class Result, class Class, class... Args>
 struct function_trait<Result(Class::*)(Args...)> {
     using return_type = Result;
     using tuple_args_type = std::tuple<Args...>;
-    constexpr static bool is_member_function = false;
+    constexpr static bool is_member_function = true;
     constexpr static bool is_single_argument = sizeof...(Args) == 1;
 };
 

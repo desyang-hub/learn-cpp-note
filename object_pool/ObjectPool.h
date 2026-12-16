@@ -43,7 +43,7 @@ public:
 
         // 可以设置回调来清理资源，不过一般而言，资源一般是谁new谁处理
         if (destroy_callback_) {
-            while (que_.empty()) {
+            while (!que_.empty()) {
                 destroy_callback_(que_.front());
                 que_.pop();
             }
@@ -51,11 +51,9 @@ public:
     }
 
     // 设置回调
+    // 按值传参即可同时接受左值/右值/可转换的 lambda，
+    // 再提供 && 重载会导致 lambda 实参调用歧义
     void SetDestroyCallback(std::function<void(T*)> cb) {
-        destroy_callback_ = std::move(cb);
-    }
-
-    void SetDestroyCallback(std::function<void(T*)>&& cb) {
         destroy_callback_ = std::move(cb);
     }
 
@@ -72,7 +70,7 @@ public:
     }
 
     std::unique_ptr<T, object_pool_deleter> AcquireUnique() {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::unique_lock<std::mutex> lock(mutex_);
         condition_.wait(lock, [this]{
             return !que_.empty() || is_close_;
         });
@@ -86,8 +84,8 @@ public:
         return nullptr;
     }
 
-    std::shared<T> AcquireShared() {
-        std::lock_guard<std::mutex> lock(mutex_);
+    std::shared_ptr<T> AcquireShared() {
+        std::unique_lock<std::mutex> lock(mutex_);
         condition_.wait(lock, [this]{
             return !que_.empty() || is_close_;
         });

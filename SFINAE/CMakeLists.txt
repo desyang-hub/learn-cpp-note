@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 3.10)
+
 project(SFINAE_example)
 
 add_executable(example01 example01.cc)

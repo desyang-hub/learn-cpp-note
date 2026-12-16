@@ -16,4 +16,3 @@
 ```bash
 cmake -B build && cmake --build build -j4
 ```
-注意：`day2/CMakeLists.txt` 中引用的 `operator*.cc` 文件实际不存在，cmake 配置时会报错。

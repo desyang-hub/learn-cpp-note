@@ -16,5 +16,5 @@
 构建/运行：
 ```bash
 cd c_add && make && cd ..
-make g++        # 目标名为 g++（注意不是 all），且需 LD_LIBRARY_PATH 包含 c_add 目录
+make            # 需 LD_LIBRARY_PATH 包含 c_add 目录（Makefile 内已自动 export）
 ```

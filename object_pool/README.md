@@ -11,6 +11,4 @@
 文件说明：
 - ObjectPool.h：对象池完整实现，含 AcquireUnique/AcquireShared/Release/SetDestroyCallback 接口
 
-注意：AcquireShared 中使用了不存在的类型 `std::shared`（应为 `std::shared_ptr<T>`），且析构函数中 `while (que_.empty())` 的条件疑似写反，该文件目前应有编译/逻辑问题。
-
 构建运行：头文件库，无入口 main；使用时 `g++ -std=c++14 -pthread your_file.cc`。
