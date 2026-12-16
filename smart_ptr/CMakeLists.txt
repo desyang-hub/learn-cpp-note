@@ -6,3 +6,4 @@ add_executable(unique_ptr_test unique_ptr_test.cc)
 add_executable(shared_ptr_test shared_ptr_test.cc)
 
 add_executable(unique_ptr_deleter_ebo_test unique_ptr_deleter_ebo_test.cc)
+add_executable(deleter deleter.cc)

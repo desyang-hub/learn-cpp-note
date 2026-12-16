@@ -1,3 +1,23 @@
+## 基础概念
+
+### unique_ptr
+
+unique_ptr是独占所有权的智能指针，即同一时间内只能有一个unique_ptr指向一个对象，当unique_ptr被销毁时，它所指向的对象也会被销毁。
+
+unique_ptr的创建方式如下：
+
+```c++
+unique_ptr<int> p1(new int(10)); // 创建一个指向int类型对象的unique_ptr
+unique_ptr<int> p2 = std::make_unique<int>(20); // C++14 推荐写法
+```
+
+### shared_ptr / weak_ptr
+
+- shared_ptr是共享所有权的智能指针，内部通过引用计数管理对象生命周期，最后一个shared_ptr销毁时对象被释放
+- weak_ptr是弱引用，不增加引用计数，用于打破循环引用，使用前需通过`lock()`提升为shared_ptr并检查是否为空
+
+## 面试问答
+
 1. unique_ptr如何实现不可拷贝但可移动？
 声明拷贝构造和拷贝赋值函数为delete，同时提供移动构造和移动赋值函数的实现。
 
