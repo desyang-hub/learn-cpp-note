@@ -9,3 +9,10 @@ build/
 __pycache__/
 
 contrib/
+
+# 编译产物
+*.o
+*.obj
+*.out
+a.out
+thread_pool/main
