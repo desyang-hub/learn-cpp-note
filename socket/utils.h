@@ -20,13 +20,6 @@ inline void errif(bool condition, const char* msg) {
         exit(-1); \
     }
 
-#define Errorif(condition, msg) \
-    if (condition) { \
-        perror(msg); \
-        exit(-1); \
-    }
-
-
 #define Assert(condition)
 
 inline void setnoneblocking(int fd) {

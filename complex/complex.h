@@ -41,7 +41,7 @@ private:
     double im;
 
     friend complex& __doapl(complex& ths, const complex& comp) {
-        ths.im += comp.im;
+        ths.re += comp.re;
         ths.im += comp.im;
         return ths;
     }

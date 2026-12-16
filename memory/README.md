@@ -15,3 +15,8 @@
 RAII（Resource Acquisition Is Initialization）是一种资源管理技术，通过将资源的生命周期与对象的生命周期绑定，确保资源在使用完毕后自动释放，避免资源泄漏和内存泄漏等问题。例如，使用智能指针（如unique_ptr、shared_ptr）管理动态分配的内存，当智能指针对象被销毁时，会自动释放所管理的内存，避免内存泄漏。
 
 3. 什么是内存泄漏？如何检测内存泄漏？
+
+## 文件说明
+
+- `placement_new.cc`：placement new 用法示例
+- `struct_padding.cc`：结构体内存对齐演示（对比字段顺序对 `sizeof` 的影响，原为根目录 `main.cpp`）
