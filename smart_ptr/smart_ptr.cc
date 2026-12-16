@@ -1,7 +1,7 @@
 #include <memory>
 #include <iostream>
 
-#include "../blockedQueue/BlockedQueue.h"
+#include "../queue/BlockedQueue.h"
 
 using namespace std;
 

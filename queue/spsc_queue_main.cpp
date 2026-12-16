@@ -1,5 +1,5 @@
 /**
- * @FilePath     : /learn-cpp-note/SPSCQueue/main.cpp
+ * @FilePath     : /learn-cpp-note/queue/spsc_queue_main.cpp
  * @Description  :  
  * @Author       : desyang
  * @Date         : 2026-06-15 10:35:48
